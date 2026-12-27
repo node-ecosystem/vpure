@@ -1,0 +1,8 @@
+export { createPlayer } from './player.ts'
+export { html5 } from './providers/html5.ts'
+export { hotkeys, type HotkeysOptions } from './plugins/hotkeys.ts'
+export { mobile, type MobileOptions } from './plugins/mobile.ts'
+export { speed, type SpeedOptions } from './plugins/speed.ts'
+export { subtitles, type SubtitlesOptions } from './plugins/subtitles.ts'
+export { formatTime } from './dom.ts'
+export type * from './types.ts'

@@ -1,0 +1,62 @@
+{
+  "name": "vpure",
+  "version": "1.0.0",
+  "description": "Fast and lightweight HTML5 video and audio player, with no dependencies",
+  "keywords": [
+    "video",
+    "audio",
+    "player",
+    "html5",
+    "media",
+    "subtitles",
+    "hotkeys",
+    "lightweight"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/node-ecosystem/vpure.git"
+  },
+  "homepage": "https://github.com/node-ecosystem/vpure#readme",
+  "bugs": {
+    "url": "https://github.com/node-ecosystem/vpure/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "start": "tsdown && node ./start.ts",
+    "lint": "eslint src/**/*.{ts,tsx} test/**/*.ts *.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "build": "tsdown",
+    "prepublishOnly": "yarn build",
+    "od": "yarn outdated"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@yarnpkg/sdks": "^3.3.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "happy-dom": "^21.0.4",
+    "tsdown": "^0.23.13",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "yarn@4.19.0"
+}

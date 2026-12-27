@@ -1,0 +1,492 @@
+.vp {
+  --vp-accent: #2f9bff;
+  --vp-color: #fff;
+  --vp-controls-bg: linear-gradient(transparent, rgb(0 0 0 / 75%));
+  --vp-track: rgb(255 255 255 / 25%);
+  --vp-buffer: rgb(255 255 255 / 40%);
+  --vp-control-size: 40px;
+  --vp-track-size: 4px;
+  --vp-thumb-size: 12px;
+  --vp-transition: 0.2s;
+  --vp-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  position: relative;
+  display: block;
+  overflow: hidden;
+  color: var(--vp-color);
+  font: 13px / 1 var(--vp-font);
+  direction: ltr;
+  outline: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.vp,
+.vp *,
+.vp *::before,
+.vp *::after {
+  box-sizing: border-box;
+}
+
+.vp :focus-visible {
+  outline: 2px solid var(--vp-accent);
+  outline-offset: -2px;
+}
+
+.vp svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+/* The size comes from the media or from the styles set on the root: no ratio is forced */
+.vp-video {
+  background: #000;
+}
+
+.vp-video > .vp-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vp-audio {
+  --vp-color: #18181b;
+  --vp-track: rgb(0 0 0 / 14%);
+  --vp-buffer: rgb(0 0 0 / 18%);
+
+  overflow: visible;
+  border-radius: 8px;
+  background: #f4f4f5;
+}
+
+.vp-audio > .vp-media {
+  display: none;
+}
+
+.vp:fullscreen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.vp:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.vp[data-idle] {
+  cursor: none;
+}
+
+/* Loader and big play button: centred with margins, so transforms stay free and nothing shifts on hover */
+.vp-loader,
+.vp-big {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  border-radius: 50%;
+}
+
+.vp-loader {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgb(255 255 255 / 25%);
+  border-top-color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The delay avoids a flash on short stalls. The animation only runs while visible. */
+.vp[data-waiting] > .vp-loader {
+  opacity: 1;
+  transition: opacity var(--vp-transition) 0.3s;
+  animation: vp-spin 0.8s linear infinite;
+}
+
+@keyframes vp-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.vp-big {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  background: rgb(0 0 0 / 60%);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    opacity var(--vp-transition),
+    visibility var(--vp-transition),
+    background-color var(--vp-transition);
+}
+
+.vp-big svg {
+  width: 36px;
+  height: 36px;
+}
+
+.vp:not([data-paused]) > .vp-big {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Control bar. Only its children catch the pointer, so clicks between them reach the video. */
+.vp-controls {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  transition: opacity var(--vp-transition);
+}
+
+.vp-video > .vp-controls {
+  position: absolute;
+  inset: auto 0 0;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  background: var(--vp-controls-bg);
+  pointer-events: none;
+}
+
+.vp-video > .vp-controls > :not(.vp-spacer) {
+  pointer-events: auto;
+}
+
+/* Hidden controls stay in the layout and keep the focus, so the keyboard keeps working */
+.vp[data-idle] > .vp-controls {
+  opacity: 0;
+}
+
+.vp[data-idle] > .vp-controls > * {
+  pointer-events: none;
+}
+
+.vp[data-idle] > .vp-controls:has(:focus-visible) {
+  opacity: 1;
+}
+
+.vp[data-startscreen]:not([data-started]) > .vp-controls {
+  display: none;
+}
+
+.vp-btn {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--vp-control-size);
+  height: var(--vp-control-size);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.9;
+  transition: opacity var(--vp-transition);
+}
+
+.vp-btn[hidden] {
+  display: none;
+}
+
+.vp-time {
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vp-spacer {
+  flex: 1;
+}
+
+/* Sliders. The element is taller than its track to give a comfortable hit area. */
+.vp-slider {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 20px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.vp-slider:focus-visible {
+  outline-offset: 2px;
+}
+
+.vp-track {
+  position: relative;
+  flex: 1;
+  height: var(--vp-track-size);
+}
+
+.vp-bars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--vp-track);
+}
+
+.vp-buffer,
+.vp-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+}
+
+.vp-buffer {
+  background: var(--vp-buffer);
+  transform: scaleX(var(--vp-buffered, 0));
+}
+
+.vp-fill {
+  background: var(--vp-accent);
+  transform: scaleX(var(--vp-value, 0));
+}
+
+.vp-thumb {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--vp-value, 0) * 100%));
+  pointer-events: none;
+}
+
+.vp-thumb::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: var(--vp-thumb-size);
+  height: var(--vp-thumb-size);
+  margin: calc(var(--vp-thumb-size) / -2);
+  border-radius: 50%;
+  background: var(--vp-accent);
+  transition: scale var(--vp-transition);
+}
+
+/* Tooltip and position marker under the pointer */
+.vp-tip,
+.vp-track::after {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--vp-transition);
+}
+
+.vp-tip {
+  bottom: calc(100% + 12px);
+  left: clamp(2.2em, calc(var(--vp-hover, 0) * 100%), calc(100% - 2.2em));
+  translate: -50% 0;
+  padding: 5px 7px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 80%);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vp-track::after {
+  content: "";
+  top: -4px;
+  bottom: -4px;
+  left: calc(var(--vp-hover, 0) * 100%);
+  width: 1px;
+  background: currentColor;
+}
+
+.vp-slider[data-drag] .vp-tip,
+.vp-slider[data-drag] .vp-track::after {
+  opacity: 1;
+}
+
+/* Progress bar: above the buttons for videos, inline for audio */
+.vp-video .vp-progress {
+  flex: 0 0 100%;
+  order: -1;
+}
+
+.vp-audio .vp-progress {
+  flex: 1;
+  margin: 0 8px;
+}
+
+.vp-audio .vp-spacer {
+  display: none;
+}
+
+.vp-progress .vp-thumb::after {
+  scale: 0;
+}
+
+.vp-progress:focus-visible .vp-thumb::after,
+.vp-progress[data-drag] .vp-thumb::after {
+  scale: 1;
+}
+
+/* Media time events fire about 4 times per second: the compositor interpolates between them, without any JS per frame */
+.vp:not([data-paused], [data-seeking]) .vp-progress:not([data-drag]) :is(.vp-fill, .vp-thumb) {
+  transition: transform 0.25s linear;
+}
+
+/* Volume: the slider unfolds on hover or keyboard focus */
+.vp-volume {
+  display: flex;
+  align-items: center;
+}
+
+.vp-volume-slider {
+  width: 0;
+  opacity: 0;
+  transition:
+    width var(--vp-transition),
+    margin var(--vp-transition),
+    opacity var(--vp-transition);
+}
+
+.vp-volume:hover .vp-volume-slider,
+.vp-volume-slider:focus-visible,
+.vp-volume-slider[data-drag] {
+  width: 64px;
+  margin: 0 10px 0 4px;
+  opacity: 1;
+}
+
+/* Menus: a native select covers the button, so the list is rendered by the browser */
+.vp-menu {
+  width: auto;
+  min-width: var(--vp-control-size);
+  padding: 0 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-menu:has(:focus-visible) {
+  outline: 2px solid var(--vp-accent);
+  outline-offset: -2px;
+}
+
+.vp-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  background: #fff;
+  color: #000;
+  font-size: 16px;
+  cursor: pointer;
+  opacity: 0;
+  appearance: none;
+}
+
+.vp-subtitles:not([data-active]) svg {
+  opacity: 0.5;
+}
+
+/* Subtitles: they move up while the controls are visible */
+.vp-cues {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 5% 16px;
+  font-size: 18px;
+  line-height: 1.6;
+  text-align: center;
+  pointer-events: none;
+  transition: padding var(--vp-transition);
+}
+
+.vp-controls ~ .vp-cues {
+  padding-bottom: calc(var(--vp-control-size) + 44px);
+}
+
+.vp[data-idle] > .vp-cues,
+.vp[data-startscreen]:not([data-started]) > .vp-cues {
+  padding-bottom: 16px;
+}
+
+.vp:fullscreen .vp-cues {
+  font-size: 28px;
+}
+
+.vp-cue {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / 75%);
+  color: #fff;
+  white-space: pre-line;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Feedback of the double tap seek */
+.vp-hint {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 10px 14px;
+  border-radius: 99px;
+  background: rgb(0 0 0 / 60%);
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vp-hint[data-side="-1"] {
+  left: 8%;
+}
+
+.vp-hint[data-side="1"] {
+  right: 8%;
+}
+
+@media (hover: hover) {
+  .vp-btn:hover {
+    opacity: 1;
+  }
+
+  .vp-big:hover {
+    background: var(--vp-accent);
+  }
+
+  .vp-slider:hover .vp-tip,
+  .vp-slider:hover .vp-track::after {
+    opacity: 1;
+  }
+
+  .vp-progress:hover .vp-thumb::after {
+    scale: 1;
+  }
+}
+
+@media (hover: none) {
+  .vp-progress .vp-thumb::after {
+    scale: 1;
+  }
+
+  /* Touch devices have hardware volume keys, and iOS ignores the volume set by scripts */
+  .vp-volume-slider {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp {
+    --vp-transition: 0s;
+  }
+}
