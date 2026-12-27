@@ -143,7 +143,7 @@
   opacity: 0;
 }
 
-/* Control bar. Only its children catch the pointer, so clicks between them reach the video. */
+/* Control bar. It catches the pointer, so clicks between the controls do not toggle the playback. */
 .vp-controls {
   display: flex;
   align-items: center;
@@ -157,19 +157,11 @@
   flex-wrap: wrap;
   padding-top: 16px;
   background: var(--vp-controls-bg);
-  pointer-events: none;
-}
-
-.vp-video > .vp-controls > :not(.vp-spacer) {
-  pointer-events: auto;
 }
 
 /* Hidden controls stay in the layout and keep the focus, so the keyboard keeps working */
 .vp[data-idle] > .vp-controls {
   opacity: 0;
-}
-
-.vp[data-idle] > .vp-controls > * {
   pointer-events: none;
 }
 
