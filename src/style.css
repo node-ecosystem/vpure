@@ -294,9 +294,12 @@
 }
 
 /* Progress bar: above the buttons for videos, inline for audio */
+/* The hit area below the track overlaps the empty top of the buttons, so the track keeps the same gap as the bar padding */
 .vp-video .vp-progress {
+  z-index: 1;
   flex: 0 0 100%;
   order: -1;
+  margin-bottom: calc((var(--vp-track-size) - 20px) / 2);
 }
 
 .vp-audio .vp-progress {
