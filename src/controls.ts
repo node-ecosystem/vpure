@@ -27,7 +27,7 @@ export function createControls(
   }
   const hasHours = () => state.duration >= 3600
 
-  // The key order is the layout order: the `controls` option only selects which ones are rendered
+  // The `names` order is the layout order, so the focus order follows the visual one
   const builders: Record<ControlName, () => HTMLElement | undefined> = {
     play() {
       const element = button('vp-play', player.togglePlay)
@@ -93,6 +93,8 @@ export function createControls(
       return h('div', 'vp-volume', {}, mute, slider.element)
     },
 
+    spacer: () => h('div', 'vp-spacer'),
+
     fullscreen() {
       if (!canFullscreen) return
       const element = button('vp-fullscreen', () => attempt(player.toggleFullscreen))
@@ -106,11 +108,10 @@ export function createControls(
   }
 
   const bar = h('div', 'vp-controls')
-  for (const name of Object.keys(builders) as ControlName[]) {
-    const element = names.includes(name) && builders[name]()
+  const unique = new Set(names)
+  for (const name of unique) {
+    const element = Object.hasOwn(builders, name) && builders[name]()
     if (element) bar.append(element)
   }
-  // Pushes the volume and the fullscreen to the right edge
-  bar.querySelector('.vp-volume, .vp-fullscreen')?.before(h('div', 'vp-spacer'))
   return bar
 }

@@ -18,8 +18,8 @@ const LABELS: Labels = {
   volume: 'Volume'
 }
 
-const AUDIO_CONTROLS: ControlName[] = ['play', 'progress', 'time', 'volume']
-const VIDEO_CONTROLS: ControlName[] = [...AUDIO_CONTROLS, 'fullscreen']
+const AUDIO_CONTROLS: ControlName[] = ['play', 'progress', 'time', 'spacer', 'volume']
+const VIDEO_CONTROLS: ControlName[] = ['progress', 'play', 'volume', 'time', 'spacer', 'fullscreen']
 
 // State keys mirrored as `data-*` attributes on the root, for styling
 const FLAGS = ['paused', 'ended', 'started', 'waiting', 'seeking', 'error', 'muted', 'fullscreen', 'idle'] as const
@@ -77,6 +77,8 @@ export function createPlayer(target: string | HTMLElement, options: Options = {}
     { role: 'group', 'aria-label': isVideo ? labels.video : labels.audio, tabindex: '-1' }
   )
   let bar: HTMLElement | undefined
+  // Added controls go before this element, so they keep their insertion order
+  let slot: Element | null = null
   let timer: ReturnType<typeof setTimeout> | undefined
 
   const play = async () => {
@@ -135,7 +137,7 @@ export function createPlayer(target: string | HTMLElement, options: Options = {}
     toggleFullscreen,
     on: (key, listener) => (signal.aborted ? noop : store.on(key, listener)),
     addControl(control) {
-      bar?.insertBefore(control, bar.querySelector('.vp-volume, .vp-fullscreen'))
+      bar?.insertBefore(control, slot)
     },
     destroy() {
       if (signal.aborted) return
@@ -185,6 +187,7 @@ export function createPlayer(target: string | HTMLElement, options: Options = {}
   const names = options.controls ?? (isVideo ? VIDEO_CONTROLS : AUDIO_CONTROLS)
   if (names && names.length > 0) {
     bar = createControls(player, names, icons, labels, canFullscreen)
+    slot = bar.querySelector(':scope > .vp-spacer')?.nextElementSibling ?? null
     root.append(bar)
   }
 

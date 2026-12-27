@@ -82,7 +82,7 @@ Extends a player. Register listeners with `player.signal` so they are removed on
 */
 export type Plugin = (player: Player) => void
 
-export type ControlName = 'play' | 'progress' | 'time' | 'volume' | 'fullscreen'
+export type ControlName = 'play' | 'progress' | 'time' | 'volume' | 'spacer' | 'fullscreen'
 
 export type IconName =
   | 'play'
@@ -114,7 +114,7 @@ export type Labels = Record<LabelName, string>
 
 export interface Options {
   /**
-  Controls to display, or `false` for none. Defaults to all the controls available for the media type.
+  Controls to display, in order, or `false` for none. The `'spacer'` pushes the controls after it to the right edge. Defaults to all the controls available for the media type.
   */
   controls?: ControlName[] | false
   /**
@@ -188,7 +188,7 @@ export interface Player {
     listener: (value: PlayerState[K], state: Readonly<PlayerState>) => void
   ) => () => void
   /**
-  Adds an element to the control bar. No-op when the controls are disabled.
+  Adds an element to the control bar, right after the spacer, or at the end without a spacer. No-op when the controls are disabled.
   */
   addControl: (element: HTMLElement) => void
   /**

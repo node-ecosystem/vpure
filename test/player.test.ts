@@ -39,6 +39,7 @@ function create(target: HTMLElement, options?: Options) {
 }
 
 const find = (player: Player, selector: string) => player.root.querySelector<HTMLElement>(selector)!
+const div = (className: string) => Object.assign(document.createElement('div'), { className })
 const label = (player: Player, selector: string) => find(player, selector).getAttribute('aria-label')
 const fire = (target: EventTarget, type: string) => target.dispatchEvent(new dom.Event(type))
 const key = (target: EventTarget, value: string) => target.dispatchEvent(new dom.KeyboardEvent('keydown', { key: value, bubbles: true, cancelable: true }))
@@ -252,6 +253,18 @@ test('hides the video controls until the first playback by default', () => {
   assert.equal('startscreen' in create(mount({}, 'audio')).root.dataset, false)
 })
 
+test('renders the controls in the requested order, and added ones after the spacer', () => {
+  stubFullscreen()
+  const player = create(mount(), { controls: ['play', 'volume', 'time', 'spacer', 'fullscreen', 'play'] })
+  player.addControl(div('first'))
+  player.addControl(div('second'))
+
+  assert.deepEqual(
+    [...find(player, '.vp-controls').children].map((element) => element.className),
+    ['vp-btn vp-play', 'vp-volume', 'vp-time', 'vp-spacer', 'first', 'second', 'vp-btn vp-fullscreen']
+  )
+})
+
 test('renders only the requested controls', () => {
   const partial = create(mount(), { controls: ['play', 'time'] })
   assert.deepEqual([...find(partial, '.vp-controls').children].map((element) => element.className), ['vp-btn vp-play', 'vp-time'])
@@ -322,7 +335,7 @@ test('speed plugin adds a menu bound to the playback rate', () => {
 
   assert.equal(media.playbackRate, 1.5)
   assert.equal(find(player, '.vp-speed .vp-menu-face').textContent, '1.5×')
-  assert.equal(find(player, '.vp-speed').nextElementSibling, find(player, '.vp-volume'), 'inserted before the volume')
+  assert.equal(find(player, '.vp-speed').previousElementSibling, find(player, '.vp-spacer'), 'inserted after the spacer')
 })
 
 test('mobile double tap seeks and reverts what the first tap did', () => {
