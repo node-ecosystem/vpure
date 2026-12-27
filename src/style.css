@@ -139,7 +139,8 @@
   height: 36px;
 }
 
-.vp:not([data-paused]) > .vp-big {
+/* Shown only until the first playback: once started, the control bar handles play and pause */
+.vp[data-started] > .vp-big {
   visibility: hidden;
   opacity: 0;
 }
