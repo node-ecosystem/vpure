@@ -308,13 +308,25 @@
   display: none;
 }
 
+/* The track grows with a scale, so the layout never changes */
+.vp-progress .vp-bars {
+  transition: scale var(--vp-transition);
+}
+
 .vp-progress .vp-thumb::after {
   scale: 0;
 }
 
-.vp-progress:focus-visible .vp-thumb::after,
-.vp-progress[data-drag] .vp-thumb::after {
+.vp-progress:focus-visible .vp-thumb::after {
   scale: 1;
+}
+
+.vp-progress[data-drag] .vp-bars {
+  scale: 1 1.5;
+}
+
+.vp-progress[data-drag] .vp-thumb::after {
+  scale: 1.4;
 }
 
 /* Media time events fire about 4 times per second: the compositor interpolates between them, without any JS per frame */
@@ -447,8 +459,12 @@
     opacity: 1;
   }
 
+  .vp-progress:hover .vp-bars {
+    scale: 1 1.5;
+  }
+
   .vp-progress:hover .vp-thumb::after {
-    scale: 1;
+    scale: 1.1;
   }
 }
 
