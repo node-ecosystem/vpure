@@ -271,16 +271,9 @@
   transition: scale var(--vp-transition);
 }
 
-/* Tooltip and position marker under the pointer */
-.vp-tip,
-.vp-track::after {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--vp-transition);
-}
-
+/* Tooltip under the pointer */
 .vp-tip {
+  position: absolute;
   bottom: calc(100% + 12px);
   left: clamp(2.2em, calc(var(--vp-hover, 0) * 100%), calc(100% - 2.2em));
   translate: -50% 0;
@@ -290,19 +283,12 @@
   color: #fff;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--vp-transition);
 }
 
-.vp-track::after {
-  content: "";
-  top: -4px;
-  bottom: -4px;
-  left: calc(var(--vp-hover, 0) * 100%);
-  width: 1px;
-  background: currentColor;
-}
-
-.vp-slider[data-drag] .vp-tip,
-.vp-slider[data-drag] .vp-track::after {
+.vp-slider[data-drag] .vp-tip {
   opacity: 1;
 }
 
@@ -456,8 +442,7 @@
     background: var(--vp-accent);
   }
 
-  .vp-slider:hover .vp-tip,
-  .vp-slider:hover .vp-track::after {
+  .vp-slider:hover .vp-tip {
     opacity: 1;
   }
 
