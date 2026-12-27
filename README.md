@@ -26,7 +26,7 @@ yarn add vpurejs
 ### 📖 Usage
 
 ```html
-<video id="player" src="video.mp4" poster="poster.jpg" preload="metadata" controls></video>
+<video id="player" src="video.mp4" poster="poster.jpg" preload="metadata"></video>
 ```
 
 ```ts
