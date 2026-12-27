@@ -140,6 +140,7 @@ Override the custom properties on `.vp`, or on the class passed with the `class`
 | `--vp-accent` | `#2f9bff` | Progress, volume and focus colour |
 | `--vp-color` | `#fff` | Icons and text |
 | `--vp-controls-bg` | gradient | Background of the video control bar |
+| `--vp-controls-padding` | `8px` | Side padding of the control bar |
 | `--vp-track`, `--vp-buffer` | translucent | Slider track and buffered part |
 | `--vp-control-size` | `40px` | Size of the buttons |
 | `--vp-track-size` | `4px` | Thickness of the sliders |

@@ -2,6 +2,7 @@
   --vp-accent: #2f9bff;
   --vp-color: #fff;
   --vp-controls-bg: linear-gradient(transparent, rgb(0 0 0 / 75%));
+  --vp-controls-padding: 8px;
   --vp-track: rgb(255 255 255 / 25%);
   --vp-buffer: rgb(255 255 255 / 40%);
   --vp-control-size: 40px;
@@ -147,7 +148,7 @@
 .vp-controls {
   display: flex;
   align-items: center;
-  padding: 0 8px;
+  padding: 0 var(--vp-controls-padding);
   transition: opacity var(--vp-transition);
 }
 
