@@ -52,7 +52,7 @@ The player fills its container. Size it with CSS on the root element (see the `c
 | --- | --- | --- | --- |
 | `controls` | `ControlName[] \| false` | all | Controls to display among `'play'`, `'progress'`, `'time'`, `'volume'`, `'fullscreen'`. `false` renders no control bar. |
 | `bigPlay` | `boolean` | `true` | Large play button over the video. |
-| `startScreen` | `boolean` | `false` | Hide the control bar until the first playback. |
+| `startScreen` | `boolean` | `true` for videos, `false` for audio | Hide the control bar until the first playback. |
 | `autoHide` | `number \| false` | `3000` | Delay in ms before hiding the video controls during playback. |
 | `class` | `string` | | Extra class names for the root element. |
 | `labels` | `Partial<Labels>` | English | Accessible names of the controls, for translations. |

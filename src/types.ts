@@ -122,7 +122,7 @@ export interface Options {
   */
   bigPlay?: boolean
   /**
-  Hide the control bar until the first playback. Default `false`.
+  Hide the control bar until the first playback. Default `true` for videos, `false` for audio.
   */
   startScreen?: boolean
   /**

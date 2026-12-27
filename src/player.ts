@@ -156,7 +156,8 @@ export function createPlayer(target: string | HTMLElement, options: Options = {}
   media.classList.add('vp-media')
   media.before(root)
   root.append(media)
-  if (options.startScreen) root.dataset.startscreen = ''
+  // Audio players have no big play button: their control bar stays visible by default
+  if (options.startScreen ?? isVideo) root.dataset.startscreen = ''
 
   for (const key of FLAGS) {
     const reflect = (isOn: boolean) => root.toggleAttribute(`data-${key}`, isOn)

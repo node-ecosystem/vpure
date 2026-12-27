@@ -246,6 +246,12 @@ test('a tap pauses when the controls are visible and only reveals them when hidd
   assert.deepEqual([player.state.idle, player.state.paused], [false, false])
 })
 
+test('hides the video controls until the first playback by default', () => {
+  assert.ok('startscreen' in create(mount()).root.dataset)
+  assert.equal('startscreen' in create(mount(), { startScreen: false }).root.dataset, false)
+  assert.equal('startscreen' in create(mount({}, 'audio')).root.dataset, false)
+})
+
 test('renders only the requested controls', () => {
   const partial = create(mount(), { controls: ['play', 'time'] })
   assert.deepEqual([...find(partial, '.vp-controls').children].map((element) => element.className), ['vp-btn vp-play', 'vp-time'])
