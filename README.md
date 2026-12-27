@@ -1,6 +1,6 @@
 # vPure
 
-Fast and lightweight HTML5 video and audio player, with no dependencies.
+vPure (pronounced _/vɪ pjʊr/_) is a fast and lightweight HTML5 video and audio player, with no dependencies.
 
 Inspired by [vLitejs](https://github.com/vlitejs/vlite), redesigned around a single idea: **the media element is the only source of truth**, and the interface just reflects it.
 
@@ -13,7 +13,14 @@ Inspired by [vLitejs](https://github.com/vlitejs/vlite), redesigned around a sin
 ### ⚙️ Install
 
 ```sh
-yarn add vpure
+# npm
+npm install vpurejs
+
+# pnpm
+pnpm add vpurejs
+
+# yarn
+yarn add vpurejs
 ```
 
 ### 📖 Usage
@@ -23,8 +30,8 @@ yarn add vpure
 ```
 
 ```ts
-import { createPlayer, hotkeys, speed } from 'vpure'
-import 'vpure/style.css'
+import { createPlayer, hotkeys, speed } from 'vpurejs'
+import 'vpurejs/style.css'
 
 const player = createPlayer('#player', {
   plugins: [hotkeys(), speed()]
@@ -112,7 +119,7 @@ Menus are native `<select>` elements, so they are accessible and use the system 
 A plugin receives the player. Register listeners with `player.signal` and they are removed on destroy:
 
 ```ts
-import type { Plugin } from 'vpure'
+import type { Plugin } from 'vpurejs'
 
 const download = (): Plugin => (player) => {
   const button = document.createElement('button')
@@ -184,7 +191,7 @@ createPlayer(video)
 **Custom provider.** A provider adapts another media backend. It receives the target element, pushes every state change through `update`, and returns the playback methods:
 
 ```ts
-import type { Provider } from 'vpure'
+import type { Provider } from 'vpurejs'
 
 const provider: Provider = ({ media, update, signal }) => {
   // Create the backend in `media`, then report its changes:
@@ -207,7 +214,7 @@ createPlayer('#target', { provider })
 
 The choices below come from the recurring problems in the [vLitejs issues](https://github.com/vlitejs/vlite/issues).
 
-| vLitejs | vPure |
+| vLitejs | vPurejs |
 | --- | --- |
 | State kept in CSS classes and in flags set by the player's own methods, which can drift from the media (#181, #142) | One store, refreshed from the media element on every media event. The interface only reads it. |
 | Interface gated by a "ready" step (#60, #116, #135) | No ready step: the current state is read at creation, and the loader only shows once playback is requested. |
