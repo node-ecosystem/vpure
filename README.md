@@ -234,16 +234,16 @@ The choices below come from the recurring problems in the [vLitejs issues](https
 
 | vLitejs | vPurejs |
 | --- | --- |
-| State kept in CSS classes and in flags set by the player's own methods, which can drift from the media (#181, #142) | One store, refreshed from the media element on every media event. The interface only reads it. |
-| Interface gated by a "ready" step (#60, #116, #135) | No ready step: the current state is read at creation, and the loader only shows once playback is requested. |
-| Global `registerPlugin`/`registerProvider` with string ids (#79) | Plugins and providers are values passed in the options: tree-shakeable, typed, no registration order. |
+| State kept in CSS classes and in flags set by the player's own methods, which can drift from the media ([#181](https://github.com/vlitejs/vlite/issues/181), [#142](https://github.com/vlitejs/vlite/issues/142)) | One store, refreshed from the media element on every media event. The interface only reads it. |
+| Interface gated by a "ready" step ([#60](https://github.com/vlitejs/vlite/issues/60), [#116](https://github.com/vlitejs/vlite/issues/116), [#135](https://github.com/vlitejs/vlite/issues/135)) | No ready step: the current state is read at creation, and the loader only shows once playback is requested. |
+| Global `registerPlugin`/`registerProvider` with string ids ([#79](https://github.com/vlitejs/vlite/issues/79)) | Plugins and providers are values passed in the options: tree-shakeable, typed, no registration order. |
 | Listeners removed one by one; `destroy()` removes the media element from the page | One `AbortController` per player. `destroy()` restores the element and its attributes. |
-| `<input type="range">` with touch workarounds (#149, #117) | One slider built on Pointer Events, with a large hit area, used for progress and volume. |
-| No buffer bar or tooltips (#212, #211); volume bar as a plugin, no volume level icons (#89, #158) | Built into the core slider. |
-| Big play button moving on hover, time misaligned (#216, #209) | Centring with margins and flexbox; hover only changes colours. |
-| Fullscreen disabled on iPhone by user agent (#171) | Feature detection, with the native video fullscreen as a fallback. |
-| Tap handling split between the core and a plugin (#145, #179, #202) | One click handler: reveal on tap, toggle when visible, cancellable with `preventDefault()`. |
-| Forced 16/9 ratio, classes of the target lost (#109, #45) | No forced ratio, the element is wrapped as is. |
+| `<input type="range">` with touch workarounds ([#149](https://github.com/vlitejs/vlite/issues/149), [#117](https://github.com/vlitejs/vlite/issues/117)) | One slider built on Pointer Events, with a large hit area, used for progress and volume. |
+| No buffer bar or tooltips ([#212](https://github.com/vlitejs/vlite/issues/212), [#211](https://github.com/vlitejs/vlite/issues/211)); volume bar as a plugin, no volume level icons ([#89](https://github.com/vlitejs/vlite/issues/89), [#158](https://github.com/vlitejs/vlite/issues/158)) | Built into the core slider. |
+| Big play button moving on hover, time misaligned ([#216](https://github.com/vlitejs/vlite/issues/216), [#209](https://github.com/vlitejs/vlite/issues/209)) | Centring with margins and flexbox; hover only changes colours. |
+| Fullscreen disabled on iPhone by user agent ([#171](https://github.com/vlitejs/vlite/issues/171)) | Feature detection, with the native video fullscreen as a fallback. |
+| Tap handling split between the core and a plugin ([#145](https://github.com/vlitejs/vlite/issues/145), [#179](https://github.com/vlitejs/vlite/issues/179), [#202](https://github.com/vlitejs/vlite/issues/202)) | One click handler: reveal on tap, toggle when visible, cancellable with `preventDefault()`. |
+| Forced 16/9 ratio, classes of the target lost ([#109](https://github.com/vlitejs/vlite/issues/109), [#45](https://github.com/vlitejs/vlite/issues/45)) | No forced ratio, the element is wrapped as is. |
 
 ### 📌 Notes
 
