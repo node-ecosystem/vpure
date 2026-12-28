@@ -10,6 +10,23 @@ Inspired by [vLitejs](https://github.com/vlitejs/vlite), redesigned around a sin
 - **Accessible**: real buttons, ARIA sliders, full keyboard support, visible focus, reduced motion
 - **Well-behaved**: no global state, typed API, SSR-safe import, and `destroy()` gives the original element back
 
+### 📦 Size
+
+Size of a default video player, JavaScript and CSS together:
+
+| | vPure | [vLite](https://github.com/vlitejs/vlite) | [Plyr](https://github.com/sampotts/plyr) | [Video.js](https://github.com/videojs/video.js) |
+| --- | --- | --- | --- | --- |
+| Uncompressed | 27 kB | 47 kB | 230 kB | 821 kB |
+| Compressed | 16 kB | 30 kB | 145 kB | 404 kB |
+| Gzip | 6 kB | 8 kB | 38 kB | 92 kB |
+
+<details>
+<summary>Click to expand details</summary>
+
+Measured with `vpurejs 1.1.2`, `vlitejs 8.1.1`, `plyr 3.8.5` and `@videojs/html 10.10.0` (the `video` player with its default skin), each bundled with Rolldown: as is, minified, then gzipped. vPure and vLite are counted without plugins; with every plugin vPure is 34 kB, 19 kB and 8 kB. Plyr and Video.js include more features in their default player, such as settings menus, picture-in-picture and AirPlay.
+
+</details>
+
 ### ⚙️ Install
 
 ```sh
