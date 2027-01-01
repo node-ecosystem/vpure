@@ -171,6 +171,37 @@ test('reports a failed source as paused instead of loading forever', async () =>
   assert.deepEqual({ error, paused, waiting }, { error: true, paused: true, waiting: false })
 })
 
+test('tells the user when the source is not available', () => {
+  const media = mount()
+  const player = create(media, { labels: { error: 'Gone' } })
+  const message = find(player, '[role="alert"]')
+  assert.equal(message.textContent, '')
+
+  stub(media, { error: { code: 4 } })
+  fire(media, 'error')
+  assert.equal(message.textContent, 'Gone')
+
+  stub(media, { error: null })
+  fire(media, 'emptied')
+  assert.equal(message.textContent, '')
+})
+
+test('waits for the source selection before reporting a missing source', async () => {
+  const loading = create(mount({ networkState: 3 }))
+  const media = mount()
+  const changed = create(media)
+  stub(media, { load: () => stub(media, { networkState: 3 }) })
+  changed.setSource('https://example.com/next.mp4')
+  const direct = create(mount())
+  stub(direct.media, { networkState: 3 })
+  fire(direct.media, 'emptied')
+  const errors = () => [loading, changed, direct].map((player) => player.state.error)
+  assert.deepEqual(errors(), [false, false, false])
+
+  await sleep(0)
+  assert.deepEqual(errors(), [true, true, true])
+})
+
 test('seeks with the keyboard and the pointer on the progress slider', () => {
   const player = create(mount({ duration: 100, readyState: 4 }))
   const slider = find(player, '.vp-progress')

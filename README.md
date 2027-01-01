@@ -63,6 +63,8 @@ The standard attributes of the element are the configuration: `autoplay`, `muted
 
 The player fills its container. Size it with CSS on the root element (see the `class` option) or on its parent; the aspect ratio comes from the media, or from the `width` and `height` attributes while it loads.
 
+When the source cannot be loaded, the player tells the user "This media is not available". Change the text with `labels.error`, or style the `.vp-error` element.
+
 ### 🔧 Options
 
 | Option | Type | Default | Description |
@@ -72,7 +74,7 @@ The player fills its container. Size it with CSS on the root element (see the `c
 | `startScreen` | `boolean` | `true` for videos, `false` for audio | Hide the control bar until the first playback. |
 | `autoHide` | `number \| false` | `3000` | Delay in ms before hiding the video controls during playback. |
 | `class` | `string` | | Extra class names for the root element. |
-| `labels` | `Partial<Labels>` | English | Accessible names of the controls, for translations. |
+| `labels` | `Partial<Labels>` | English | Accessible names of the controls and error message, for translations. |
 | `icons` | `Partial<Icons>` | | SVG markup by icon name. Inserted as HTML: only pass trusted markup. |
 | `plugins` | `Plugin[]` | `[]` | Plugins to enable. |
 | `provider` | `Provider` | `html5` | Media backend. |

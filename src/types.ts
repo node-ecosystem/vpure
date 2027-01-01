@@ -104,6 +104,7 @@ export type LabelName =
   | 'exitFullscreen'
   | 'seek'
   | 'volume'
+  | 'error'
 
 /**
 SVG markup by icon name. Inserted as HTML: only pass trusted markup.

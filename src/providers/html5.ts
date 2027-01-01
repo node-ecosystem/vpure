@@ -29,12 +29,13 @@ export const html5: Provider = ({ media: element, update, signal }) => {
   }
   const media = element as HTMLMediaElement
   let hasStarted = false
+  let selection: ReturnType<typeof setTimeout> | undefined
 
   // The whole state is re-read from the element on every event instead of being tracked per event,
   // so it cannot drift from the media, whatever triggered the change (API, native UI, media keys, autoplay policy).
   const sync = (event?: Event) => {
     const { currentTime, buffered } = media
-    const hasError = !!media.error || media.networkState === NETWORK_NO_SOURCE
+    const hasError = !!media.error || (selection === undefined && media.networkState === NETWORK_NO_SOURCE)
     // A failed `play()` leaves `paused` to false, and some browsers do the same when the media ends
     const isPaused = media.paused || media.ended || hasError
 
@@ -64,8 +65,23 @@ export const html5: Provider = ({ media: element, update, signal }) => {
     })
   }
 
+  // While a source is being selected, NETWORK_NO_SOURCE is reported even for a valid one: check again in a later task
+  const awaitSelection = () => {
+    clearTimeout(selection)
+    selection = setTimeout(() => {
+      selection = undefined
+      if (!signal.aborted) sync()
+    })
+  }
+  const onEvent = (event: Event) => {
+    // A `load()` made directly on the element
+    if (event.type === 'emptied' && media.networkState === NETWORK_NO_SOURCE) awaitSelection()
+    sync(event)
+  }
+
   // Capture is required to catch the `error` events of the <source> children, which do not bubble
-  for (const type of EVENTS) media.addEventListener(type, sync, { capture: true, signal })
+  for (const type of EVENTS) media.addEventListener(type, onEvent, { capture: true, signal })
+  if (media.networkState === NETWORK_NO_SOURCE) awaitSelection()
   sync()
 
   // Media events are dispatched asynchronously: syncing right after a change keeps the UI immediate
@@ -85,6 +101,7 @@ export const html5: Provider = ({ media: element, update, signal }) => {
     setSource: (source) => apply(() => {
       media.src = source
       media.load()
+      awaitSelection()
     })
   }
 }

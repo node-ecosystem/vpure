@@ -139,7 +139,34 @@
   height: 36px;
 }
 
+/* Message shown when the source cannot be loaded. It is empty, so invisible, the rest of the time. */
+.vp-error {
+  text-align: center;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.vp-video > .vp-error {
+  position: absolute;
+  inset: 0;
+  width: fit-content;
+  max-width: 90%;
+  height: fit-content;
+  margin: auto;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 75%);
+}
+
+.vp-video > .vp-error:not(:empty) {
+  padding: 10px 16px;
+}
+
+.vp-audio > .vp-error:not(:empty) {
+  padding: 0 12px 10px;
+}
+
 /* Shown only until the first playback: once started, the control bar handles play and pause */
+.vp[data-error] > .vp-big,
 .vp[data-started] > .vp-big {
   visibility: hidden;
   opacity: 0;

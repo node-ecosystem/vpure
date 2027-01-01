@@ -15,7 +15,8 @@ const LABELS: Labels = {
   enterFullscreen: 'Enter fullscreen',
   exitFullscreen: 'Exit fullscreen',
   seek: 'Seek',
-  volume: 'Volume'
+  volume: 'Volume',
+  error: 'This media is not available'
 }
 
 const AUDIO_CONTROLS: ControlName[] = ['play', 'progress', 'time', 'spacer', 'volume']
@@ -190,6 +191,15 @@ export function createPlayer(target: string | HTMLElement, options: Options = {}
     slot = bar.querySelector(':scope > .vp-spacer')?.nextElementSibling ?? null
     root.append(bar)
   }
+
+  // The live region is always in the page, so screen readers announce the message when it appears
+  const message = h('div', 'vp-error', { role: 'alert' })
+  const showError = (hasError: boolean) => {
+    message.textContent = hasError ? labels.error : ''
+  }
+  showError(state.error)
+  store.on('error', showError)
+  root.append(message)
 
   if (isVideo) {
     const hideDelay = (bar && (options.autoHide ?? 3000)) || 0
