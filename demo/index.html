@@ -12,6 +12,7 @@
       margin: 0 auto;
       padding: 24px 16px 64px;
       font: 16px / 1.5 system-ui, sans-serif;
+      color: #f4f4f5;
       background: #3d3838;
     }
 
@@ -52,7 +53,10 @@
   <script type="module">
     import { createPlayer, hotkeys, mobile, speed, subtitles } from '/dist/index.mjs'
 
+    const video = document.querySelector('#video')
+    // The first entry is always the current source
     const sources = [
+      video.src,
       'https://media.w3.org/2010/05/sintel/trailer.mp4',
       'https://media.w3.org/2010/05/bunny/trailer.mp4'
     ]
@@ -60,12 +64,15 @@
     const toggle = document.querySelector('#toggle')
     let player
 
+    const showStatus = (paused) => { status.textContent = paused ? 'paused' : 'playing' }
     const create = () => {
-      player = createPlayer('#video', {
+      player = createPlayer(video, {
         class: 'rounded',
         plugins: [hotkeys(), speed(), subtitles(), mobile()]
       })
-      player.on('paused', (paused) => { status.textContent = paused ? 'paused' : 'playing' })
+      // `on` only reports changes: show the current state first
+      showStatus(player.state.paused)
+      player.on('paused', showStatus)
     }
     create()
 
@@ -76,7 +83,10 @@
     toggle.addEventListener('click', () => {
       const destroyed = player.signal.aborted
       if (destroyed) create()
-      else player.destroy()
+      else {
+        player.destroy()
+        status.textContent = 'destroyed'
+      }
       toggle.textContent = destroyed ? 'Destroy' : 'Create'
     })
 
